@@ -15,7 +15,7 @@ class User(AbstractUser):
         return self.first_name
 
 class Teacher(models.Model):
-    user = models.OneToOneField(User,related_name='teacher')
+    user = models.OneToOneField(User,related_name='teacher',on_delete=models.CASCADE)
     experience = models.CharField(max_length=100,null=True,blank=True)
     last_job = models.CharField(max_length=100,null=True,blank=True)
     salary = models.IntegerField(null=True,blank=True)
@@ -26,7 +26,7 @@ class Teacher(models.Model):
 
 
 class Student(models.Model):
-    user = models.OneToOneField(User,related_name='student')
+    user = models.OneToOneField(User,related_name='student', on_delete=models.CASCADE)
     school = models.CharField(max_length=100)
     is_active = models.BooleanField(default=True)
     updated_at = models.DateTimeField(auto_now = True)

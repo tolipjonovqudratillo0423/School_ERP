@@ -1,0 +1,143 @@
+{% extends 'accounts/base.html' %}
+{% block main %}
+
+<div class="w-full max-w-md bg-white rounded-card shadow-sm border border-border p-8">
+
+  <!-- Header -->
+  <div class="mb-6 text-center">
+    <h1 class="text-2xl font-semibold">Create account</h1>
+    <p class="text-sm text-slate-500 mt-1">
+      Join the school system
+    </p>
+  </div>
+
+  <!-- Form -->
+  <form class="space-y-4" method="post" action="{% url 'register' %}">
+    {% csrf_token %}
+
+    <!-- Global / Non-field errors -->
+    {% if form.non_field_errors %}
+      <div class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+        {% for error in form.non_field_errors %}
+          <p>{{ error }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <!-- Username -->
+    <div>
+      <label class="block text-sm font-medium mb-1">Username</label>
+      <input
+        type="text"
+        name="username"
+        value="{{ form.username.value|default:'' }}"
+        class="w-full px-3 py-2 border rounded-lg
+        {% if form.username.errors %}
+          border-red-500 focus:ring-red-500
+        {% else %}
+          border-border focus:ring-primary
+        {% endif %}
+        focus:outline-none focus:ring-2"
+      />
+      {% if form.username.errors %}
+        {% for error in form.username.errors %}
+          <p class="mt-1 text-xs text-red-500">{{ error }}</p>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    <!-- Password -->
+    <div>
+      <label class="block text-sm font-medium mb-1">Password</label>
+      <input
+        type="password"
+        name="password1"
+        class="w-full px-3 py-2 border rounded-lg
+        {% if form.password1.errors %}
+          border-red-500 focus:ring-red-500
+        {% else %}
+          border-border focus:ring-primary
+        {% endif %}
+        focus:outline-none focus:ring-2"
+      />
+      {% if form.password1.errors %}
+        {% for error in form.password1.errors %}
+          <p class="mt-1 text-xs text-red-500">{{ error }}</p>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    <!-- Confirm Password -->
+    <div>
+      <label class="block text-sm font-medium mb-1">
+        Confirm Password
+      </label>
+      <input
+        type="password"
+        name="password2"
+        class="w-full px-3 py-2 border rounded-lg
+        {% if form.password2.errors %}
+          border-red-500 focus:ring-red-500
+        {% else %}
+          border-border focus:ring-primary
+        {% endif %}
+        focus:outline-none focus:ring-2"
+      />
+      {% if form.password2.errors %}
+        {% for error in form.password2.errors %}
+          <p class="mt-1 text-xs text-red-500">{{ error }}</p>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    <!-- Role Selector -->
+    <div>
+      <label class="block text-sm font-medium mb-1">Role</label>
+      <select
+        name="role"
+        class="w-full px-3 py-2 border rounded-lg
+        {% if form.role.errors %}
+          border-red-500 focus:ring-red-500
+        {% else %}
+          border-border focus:ring-primary
+        {% endif %}
+        focus:outline-none focus:ring-2"
+      >
+        <option value="">Select role</option>
+        <option value="student" {% if form.role.value == 'student' %}selected{% endif %}>
+          Student
+        </option>
+        <option value="teacher" {% if form.role.value == 'teacher' %}selected{% endif %}>
+          Teacher
+        </option>
+      </select>
+      {% if form.role.errors %}
+        {% for error in form.role.errors %}
+          <p class="mt-1 text-xs text-red-500">{{ error }}</p>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    <!-- Button -->
+    <button
+      type="submit"
+      class="w-full bg-primary text-white py-2 rounded-lg
+             hover:bg-blue-700 transition
+             disabled:opacity-50 disabled:cursor-not-allowed"
+    >
+      Register
+    </button>
+
+  </form>
+
+  <!-- Footer -->
+  <p class="text-sm text-center text-slate-500 mt-6">
+    Already have an account?
+    <a href="{% url 'login' %}" class="text-primary font-medium hover:underline">
+      Login
+    </a>
+  </p>
+
+</div>
+
+{% endblock %}

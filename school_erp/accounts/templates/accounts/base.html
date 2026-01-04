@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>School ERP – Auth</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Theme -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#2563EB",
+            bg: "#F8FAFC",
+            text: "#0F172A",
+            border: "#E2E8F0",
+          },
+          borderRadius: {
+            card: "12px",
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen bg-bg flex items-center justify-center px-4 font-[system-ui] text-text">
+{% block main %}
+{% endblock %}
