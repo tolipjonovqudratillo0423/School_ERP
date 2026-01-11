@@ -32,15 +32,16 @@ def Register(request):
 
 def Login(request):
     if request.method == 'POST':
-        lg_form = LoginForm(request.POST)
+        lg_form = LoginForm(request=request,data=request.POST)
 
         if lg_form.is_valid():
-            user = authenticate(request,username=lg_form.cleaned_data['username'],password=lg_form.cleaned_data['password'])
-            if user:
-                login(request,user)
-                return redirect('home')
+            user = lg_form.get_user()
+            print('not acceptible')
+            login(request,user)
+            return redirect('student_dashboard')
         else:
-            return render(request,'accounts/login.html',context=lg_form.errors)
+            print(lg_form.errors)
+            return render(request,'accounts/login.html',context={'form':lg_form})
 
     print("not post")
     return render(request,'accounts/login.html')
