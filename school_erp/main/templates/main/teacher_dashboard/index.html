@@ -5,21 +5,32 @@
 
 <!-- Stats -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-
+  {{number = 0}}
+  {% for _ in lessons%}
+  {{number += 1}}
+  {% endfor %}
   <div class="bg-white p-6 rounded-xl border border-border">
     <p class="text-sm text-slate-500">Classes</p>
-    <h2 class="text-3xl font-semibold mt-1">6</h2>
+    <h2 class="text-3xl font-semibold mt-1">{{ number }}</h2>
   </div>
 
+  {{number_assignments = 0}}
+  {% for _ in assignment%}
+  {{number_assignments += 1}}
+  {% endfor %}
   <div class="bg-white p-6 rounded-xl border border-border">
     <p class="text-sm text-slate-500">Assignments</p>
-    <h2 class="text-3xl font-semibold mt-1">12</h2>
+    <h2 class="text-3xl font-semibold mt-1">{{number_assignments}}</h2>
   </div>
-
+  
+  {% comment %} {{number_student = 0}}
+  {% for _ in student %}
+  {{number_student += 1}}
+  {% endfor %}
   <div class="bg-white p-6 rounded-xl border border-border">
     <p class="text-sm text-slate-500">Students</p>
-    <h2 class="text-3xl font-semibold mt-1">148</h2>
-  </div>
+    <h2 class="text-3xl font-semibold mt-1">{{number_student}}</h2>
+  </div> {% endcomment %}
 
 </div>
 

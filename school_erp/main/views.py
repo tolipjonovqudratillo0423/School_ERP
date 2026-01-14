@@ -11,8 +11,21 @@ def redirector(request):
 class TeacherDashboardView(View):
 
     def get(self,request):
+        user = request.user
+        
+        if not user.role == RoleChoice.TEACHER:
+            return redirect('student_dashboard')
+        
+        teacher = user.teacher
+        lessons = teacher.lessons.all()
+        assignments = Assignment.objects.filter(lesson__teacher=teacher)
 
-        return render(request,'main/dashboard/index.html')
+        data = {
+            'assignments':assignments,
+            'lessons':lessons,
+        }
+
+        return render(request,'main/teacher_dashboard/index.html',context=data)
 
 
 
