@@ -14,12 +14,7 @@ def Register(request):
             user = rg_form.save(commit=False)
             role = rg_form.cleaned_data['role']
             user.save()
-
-            if role == 'teacher':
-                Teacher.objects.create(user=user)
-            elif role == 'student':
-                Student.objects.create(user=user)
-
+            
             login(request,user)
             return redirect('home')
         else:
@@ -38,7 +33,10 @@ def Login(request):
             user = lg_form.get_user()
             print('not acceptible')
             login(request,user)
-            return redirect('student_dashboard')
+            if user.role == 'teacher':
+                return redirect('teacher_dashboard')
+            elif user.role == 'student':
+                return redirect('student_dashboard')
         else:
             print(lg_form.errors)
             return render(request,'accounts/login.html',context={'form':lg_form})

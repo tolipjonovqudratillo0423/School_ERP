@@ -12,7 +12,7 @@ class User(AbstractUser):
     auth_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return self.first_name
+        return self.username
 
 class Teacher(models.Model):
     user = models.OneToOneField(User,related_name='teacher',on_delete=models.CASCADE)
@@ -24,6 +24,8 @@ class Teacher(models.Model):
     updated_at = models.DateTimeField(auto_now = True)
     auth_at = models.DateTimeField(auto_now_add=True)
 
+    def __str__(self):
+        return self.user.username
 
 
 class Student(models.Model):
@@ -33,3 +35,5 @@ class Student(models.Model):
     updated_at = models.DateTimeField(auto_now = True)
     created_at = models.DateTimeField(auto_now_add=True)
 
+    def __str__(self):
+        return self.user.username

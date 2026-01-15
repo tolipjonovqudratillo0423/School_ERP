@@ -30,7 +30,8 @@ class Subject(models.Model):
                                 choices=LangChoice,
                                 default=LangChoice.UZBEK)
 
-
+    def __str__(self):
+        return self.name
 
 class Lesson(models.Model):
     

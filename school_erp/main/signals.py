@@ -11,7 +11,7 @@ def create_user_profile(sender,instance,created,**kwargs):
     if not created:
         return
     if instance.role == 'teacher':
-        Teacher.objects.get_or_create(user=instance)
+        Teacher.objects.create(user=instance)
 
     elif instance.role == 'student':
         Student.objects.get_or_create(user=instance)

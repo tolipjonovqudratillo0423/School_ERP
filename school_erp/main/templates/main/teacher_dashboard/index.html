@@ -1,63 +1,187 @@
-{% extends "main/dashboard/base.html" %}
-{% block title %}Dashboard{% endblock %}
+{% extends 'main/teacher_dashboard/base.html' %}
+
+{% block title %}Teacher Dashboard - School ERP{% endblock %}
+
+{% block page_title %}Dashboard{% endblock %}
+{% block page_description %}Overview of your teaching activities{% endblock %}
 
 {% block content %}
+<!-- Quick Stats Section -->
+<div class="mb-8">
+    <h3 class="text-lg font-semibold text-slate-900 mb-4">Overview</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Total Lessons Card -->
+        <div class="bg-white rounded-xl border border-slate-200 p-6 hover:shadow-lg transition-shadow duration-200">
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <span class="text-xs font-medium text-green-600 bg-green-100 px-2 py-1 rounded-full">+12%</span>
+            </div>
+            <div>
+                <p class="text-sm font-medium text-slate-500 mb-1">Total Lessons</p>
+                <p class="text-3xl font-bold text-slate-900">{{ lesson_count|default:0 }}</p>
+                <p class="text-xs text-slate-500 mt-2">This semester</p>
+            </div>
+        </div>
 
-<!-- Stats -->
-<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-  {{number = 0}}
-  {% for _ in lessons%}
-  {{number += 1}}
-  {% endfor %}
-  <div class="bg-white p-6 rounded-xl border border-border">
-    <p class="text-sm text-slate-500">Classes</p>
-    <h2 class="text-3xl font-semibold mt-1">{{ number }}</h2>
-  </div>
+        <!-- Total Assignments Card -->
+        <div class="bg-white rounded-xl border border-slate-200 p-6 hover:shadow-lg transition-shadow duration-200">
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                </div>
+                <span class="text-xs font-medium text-blue-600 bg-blue-100 px-2 py-1 rounded-full">Active</span>
+            </div>
+            <div>
+                <p class="text-sm font-medium text-slate-500 mb-1">Total Assignments</p>
+                <p class="text-3xl font-bold text-slate-900">{{ assignments_count|default:2 }}</p>
+                <p class="text-xs text-slate-500 mt-2">Pending review: {{ pending_assignments|default:0 }}</p>
+            </div>
+        </div>
 
-  {{number_assignments = 0}}
-  {% for _ in assignment%}
-  {{number_assignments += 1}}
-  {% endfor %}
-  <div class="bg-white p-6 rounded-xl border border-border">
-    <p class="text-sm text-slate-500">Assignments</p>
-    <h2 class="text-3xl font-semibold mt-1">{{number_assignments}}</h2>
-  </div>
-  
-  {% comment %} {{number_student = 0}}
-  {% for _ in student %}
-  {{number_student += 1}}
-  {% endfor %}
-  <div class="bg-white p-6 rounded-xl border border-border">
-    <p class="text-sm text-slate-500">Students</p>
-    <h2 class="text-3xl font-semibold mt-1">{{number_student}}</h2>
-  </div> {% endcomment %}
+        <!-- Active Classes Card -->
+        <div class="bg-white rounded-xl border border-slate-200 p-6 hover:shadow-lg transition-shadow duration-200">
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                </div>
+                <span class="text-xs font-medium text-slate-600 bg-slate-100 px-2 py-1 rounded-full">{{ total_students|default:0 }} Students</span>
+            </div>
+            <div>
+                <p class="text-sm font-medium text-slate-500 mb-1">Active Classes</p>
+                <p class="text-3xl font-bold text-slate-900">{{ lesson_count|default:0 }}</p>
+                <p class="text-xs text-slate-500 mt-2">Current semester</p>
+            </div>
+        </div>
 
+        <!-- Attendance Rate Card -->
+        <div class="bg-white rounded-xl border border-slate-200 p-6 hover:shadow-lg transition-shadow duration-200">
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <span class="text-xs font-medium text-emerald-600 bg-emerald-100 px-2 py-1 rounded-full">Excellent</span>
+            </div>
+            <div>
+                <p class="text-sm font-medium text-slate-500 mb-1">Attendance Rate</p>
+                <p class="text-3xl font-bold text-slate-900">{{ attendance_rate|default:0 }}%</p>
+                <p class="text-xs text-slate-500 mt-2">This month</p>
+            </div>
+        </div>
+    </div>
 </div>
 
-<!-- Recent Activity -->
-<div class="bg-white rounded-xl border border-border p-6">
+<!-- Recent Activity Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- Upcoming Lessons -->
+    <div class="lg:col-span-2">
+        <div class="bg-white rounded-xl border border-slate-200 p-6">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-lg font-semibold text-slate-900">Upcoming Lessons</h3>
+                <a href="#" class="text-sm font-medium text-blue-600 hover:text-blue-700">View all</a>
+            </div>
+            
+            <div class="space-y-4">
+                {% if upcoming_lessons %}
+                    {% for lesson in upcoming_lessons %}
+                    <div class="flex items-center p-4 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors duration-150">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <span class="text-sm font-bold text-blue-600">{{ lesson.time|date:"d" }}</span>
+                        </div>
+                        <div class="ml-4 flex-1">
+                            <p class="text-sm font-semibold text-slate-900">{{ lesson.title }}</p>
+                            <p class="text-xs text-slate-500 mt-1">{{ lesson.class_name }} • {{ lesson.time }}</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xs font-medium text-slate-600 bg-white px-3 py-1 rounded-full border border-slate-200">{{ lesson.duration }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="text-center py-12">
+                        <svg class="w-16 h-16 text-slate-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                        <p class="text-slate-500 text-sm">No upcoming lessons scheduled</p>
+                        <a href="#" class="inline-block mt-3 text-sm font-medium text-blue-600 hover:text-blue-700">Create a lesson</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
 
-  <h2 class="text-lg font-semibold mb-4">Recent Activity</h2>
+    <!-- Quick Actions -->
+    <div>
+        <div class="bg-white rounded-xl border border-slate-200 p-6">
+            <h3 class="text-lg font-semibold text-slate-900 mb-6">Quick Actions</h3>
+            
+            <div class="space-y-3">
+                <a href="#" class="flex items-center justify-between p-4 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors duration-150 group">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                            </svg>
+                        </div>
+                        <span class="ml-3 text-sm font-medium text-slate-900">Create Lesson</span>
+                    </div>
+                    <svg class="w-5 h-5 text-slate-400 group-hover:text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
 
-  <ul class="space-y-3 text-sm">
+                <a href="#" class="flex items-center justify-between p-4 bg-slate-50 hover:bg-slate-100 rounded-lg transition-colors duration-150 group">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-purple-600 rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <span class="ml-3 text-sm font-medium text-slate-900">New Assignment</span>
+                    </div>
+                    <svg class="w-5 h-5 text-slate-400 group-hover:text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
 
-    <li class="flex justify-between">
-      <span>Math assignment created</span>
-      <span class="text-slate-400">2h ago</span>
-    </li>
+                <a href="#" class="flex items-center justify-between p-4 bg-slate-50 hover:bg-slate-100 rounded-lg transition-colors duration-150 group">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-emerald-600 rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                            </svg>
+                        </div>
+                        <span class="ml-3 text-sm font-medium text-slate-900">Take Attendance</span>
+                    </div>
+                    <svg class="w-5 h-5 text-slate-400 group-hover:text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
 
-    <li class="flex justify-between">
-      <span>New student registered</span>
-      <span class="text-slate-400">5h ago</span>
-    </li>
-
-    <li class="flex justify-between">
-      <span>Grades updated</span>
-      <span class="text-slate-400">1 day ago</span>
-    </li>
-
-  </ul>
-
+                <a href="#" class="flex items-center justify-between p-4 bg-slate-50 hover:bg-slate-100 rounded-lg transition-colors duration-150 group">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-amber-600 rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                        </div>
+                        <span class="ml-3 text-sm font-medium text-slate-900">View Reports</span>
+                    </div>
+                    <svg class="w-5 h-5 text-slate-400 group-hover:text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
 </div>
-
 {% endblock %}

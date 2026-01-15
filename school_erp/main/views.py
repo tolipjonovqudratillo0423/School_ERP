@@ -8,10 +8,14 @@ def redirector(request):
     return redirect('login')
 
 
+
 class TeacherDashboardView(View):
 
     def get(self,request):
         user = request.user
+        
+        if not hasattr(request.user, 'teacher'):
+            return redirect('login')
         
         if not user.role == RoleChoice.TEACHER:
             return redirect('student_dashboard')
@@ -23,9 +27,23 @@ class TeacherDashboardView(View):
         data = {
             'assignments':assignments,
             'lessons':lessons,
+            'lesson_count':lessons.count(),
+            'assignments_count':assignments.count(),
+            'upcoming_lessons':lessons
         }
 
         return render(request,'main/teacher_dashboard/index.html',context=data)
+
+
+
+class TeacherLessonView(View):
+    
+    def get(self,request):
+        user = request.user
+        teacher = user.teacher
+        
+        lesson = teacher.lessons
+        return render(request,'main/teacher_dashboard/lessons.html')
 
 
 
