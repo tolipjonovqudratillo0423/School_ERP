@@ -1,0 +1,371 @@
+{% extends 'main/teacher_dashboard/base.html' %}
+
+{% block title %}Create Lesson - School ERP{% endblock %}
+
+{% block page_title %}Create New Lesson{% endblock %}
+{% block page_description %}Plan and schedule a new lesson for your class{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <!-- Form Card -->
+    <div class="bg-white rounded-xl border border-slate-200 shadow-sm">
+        <form method="POST" action="{% url 'create_lesson' %}" id="lessonForm" class="p-6 space-y-6">
+            {% csrf_token %}    
+            
+            <!-- Basic Information Section -->
+            <div>
+                <h3 class="text-lg font-semibold text-slate-900 mb-4">Basic Information</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Lesson Title -->
+                    <div class="md:col-span-2">
+                        <label for="title" class="block text-sm font-medium text-slate-700 mb-2">
+                            Lesson Title <span class="text-red-500">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="title" 
+                            name="title" 
+                            required
+                            class="w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            placeholder="e.g., Introduction to Algebra"
+                        >
+                        <p class="text-xs text-slate-500 mt-1">Enter a clear and descriptive title for your lesson</p>
+                    </div>
+
+                    <!-- Subject -->
+                    <div>
+                        <label for="subject" class="block text-sm font-medium text-slate-700 mb-2">
+                            Subject <span class="text-red-500">*</span>
+                        </label>
+                        <select 
+                            id="subject" 
+                            name="subject" 
+                            required
+                            class="w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        >
+                            <option value="">Select Subject</option>
+
+                        {% for subject in subjects %}
+                            <option value="subject.id">subject.name</option>
+                        {% empty %}
+                            <option value="mathematics">Mathematics</option>
+                            <option value="physics">Physics</option>
+                            <option value="chemistry">Chemistry</option>
+                            <option value="biology">Biology</option>
+                            <option value="english">English</option>
+                            <option value="history">History</option>
+                            <option value="geography">Geography</option>
+                            <option value="computer_science">Computer Science</option>
+                        {% endfor %}
+                           
+                        </select>
+                    </div>
+
+                    <!-- Class -->
+                    <div>
+                        <label for="class_name" class="block text-sm font-medium text-slate-700 mb-2">
+                            Class <span class="text-red-500">*</span>
+                        </label>
+                        <select 
+                            id="class_name" 
+                            name="class_name" 
+                            required
+                            class="w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        >
+                            <option value="">Select Class</option>
+                        {% for class in classes %}
+                            <option value="{{class.id}}">{{class.name}}</option>
+                        {% empty %}
+                            <option value="Class 9A">Class 9A</option>
+                            <option value="Class 9B">Class 9B</option>
+                            <option value="Class 10A">Class 10A</option>
+                            <option value="Class 10B">Class 10B</option>
+                            <option value="Class 11A">Class 11A</option>
+                            <option value="Class 11B">Class 11B</option>
+                            <option value="Class 12A">Class 12A</option>
+                            <option value="Class 12B">Class 12B</option>
+                        {% endfor %}
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Schedule Section -->
+            <div class="border-t border-slate-200 pt-6">
+                <h3 class="text-lg font-semibold text-slate-900 mb-4">Schedule</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Date -->
+                    <div>
+                        <label for="date" class="block text-sm font-medium text-slate-700 mb-2">
+                            Date <span class="text-red-500">*</span>
+                        </label>
+                        <input 
+                            type="date" 
+                            id="date" 
+                            name="date" 
+                            required
+                            class="w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        >
+                    </div>
+
+                    <!-- Duration -->
+                    <div>
+                        <label for="duration" class="block text-sm font-medium text-slate-700 mb-2">
+                            Duration (minutes) <span class="text-red-500">*</span>
+                        </label>
+                        <select 
+                            id="duration" 
+                            name="duration" 
+                            required
+                            class="w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        >
+                            <option value="">Select Duration</option>
+                            <option value="30">30 minutes</option>
+                            <option value="45">45 minutes</option>
+                            <option value="60">60 minutes</option>
+                            <option value="90">90 minutes</option>
+                            <option value="120">120 minutes</option>
+                        </select>
+                    </div>
+
+                    <!-- Start Time -->
+                    <div>
+                        <label for="start_time" class="block text-sm font-medium text-slate-700 mb-2">
+                            Start Time <span class="text-red-500">*</span>
+                        </label>
+                        <input 
+                            type="time" 
+                            id="start_time" 
+                            name="start_time" 
+                            required
+                            class="w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        >
+                    </div>
+
+                    <!-- End Time (Auto-calculated) -->
+                    <div>
+                        <label for="end_time" class="block text-sm font-medium text-slate-700 mb-2">
+                            End Time <span class="text-red-500">*</span>
+                        </label>
+                        <input 
+                            type="time" 
+                            id="end_time" 
+                            name="end_time" 
+                            required
+                            readonly
+                            class="w-full px-4 py-2.5 border border-slate-200 rounded-lg bg-slate-50 text-slate-500 cursor-not-allowed"
+                        >
+                        <p class="text-xs text-slate-500 mt-1">Auto-calculated based on start time and duration</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lesson Details Section -->
+            <div class="border-t border-slate-200 pt-6">
+                <h3 class="text-lg font-semibold text-slate-900 mb-4">Lesson Details</h3>
+                
+                <!-- Description -->
+                <div class="mb-6">
+                    <label for="description" class="block text-sm font-medium text-slate-700 mb-2">
+                        Description
+                    </label>
+                    <textarea 
+                        id="description" 
+                        name="description" 
+                        rows="4"
+                        class="w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                        placeholder="Provide a brief description of what will be covered in this lesson..."
+                    ></textarea>
+                </div>
+
+
+                
+
+            <!-- Additional Options Section -->
+            <div class="border-t border-slate-200 pt-6">
+                <h3 class="text-lg font-semibold text-slate-900 mb-4">Additional Options</h3>
+                
+                <div class="space-y-4">
+                    <!-- Homework Assignment -->
+                    <div class="flex items-start">
+                        <input 
+                            type="checkbox" 
+                            id="has_homework" 
+                            name="has_homework" 
+                            class="mt-1 w-4 h-4 text-blue-600 border-slate-300 rounded focus:ring-2 focus:ring-blue-500"
+                        >
+                        <label for="has_homework" class="ml-3">
+                            <span class="text-sm font-medium text-slate-700">Assign Homework DEMO</span>
+                            <p class="text-xs text-slate-500">Students will receive homework for this lesson</p>
+                        </label>
+                    </div>
+
+                    <!-- Require Attendance -->
+                    <div class="flex items-start">
+                        <input 
+                            type="checkbox" 
+                            id="require_attendance" 
+                            name="require_attendance" 
+                            checked
+                            class="mt-1 w-4 h-4 text-blue-600 border-slate-300 rounded focus:ring-2 focus:ring-blue-500"
+                        >
+                        <label for="require_attendance" class="ml-3">
+                            <span class="text-sm font-medium text-slate-700">Require Attendance DEMO</span>
+                            <p class="text-xs text-slate-500">Track student attendance for this lesson</p>
+                        </label>
+                    </div>
+
+                    <!-- Send Notification -->
+                    <div class="flex items-start">
+                        <input 
+                            type="checkbox" 
+                            id="send_notification" 
+                            name="send_notification" 
+                            checked
+                            class="mt-1 w-4 h-4 text-blue-600 border-slate-300 rounded focus:ring-2 focus:ring-blue-500"
+                        >
+                        <label for="send_notification" class="ml-3">
+                            <span class="text-sm font-medium text-slate-700">Send Notification DEMO</span>
+                            <p class="text-xs text-slate-500">Notify students about this lesson</p>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="border-t border-slate-200 pt-6 flex items-center justify-between">
+                <a 
+                    href="{% url 'teacher_lesson' %}" 
+                    class="px-5 py-2.5 text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors font-medium text-sm"
+                >
+                    Cancel
+                </a>
+                
+                <div class="flex items-center space-x-3">
+                    <button 
+                        type="button"
+                        id="saveDraftBtn"
+                        class="px-5 py-2.5 text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors font-medium text-sm"
+                    >
+                        Save as Draft
+                    </button>
+                    <button 
+                        type="submit"
+                        class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-medium text-sm flex items-center"
+                    >
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Create Lesson
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- JavaScript for Auto-calculating End Time -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const startTimeInput = document.getElementById('start_time');
+    const durationSelect = document.getElementById('duration');
+    const endTimeInput = document.getElementById('end_time');
+    const dateInput = document.getElementById('date');
+    const saveDraftBtn = document.getElementById('saveDraftBtn');
+    const lessonForm = document.getElementById('lessonForm');
+
+    // Set minimum date to today
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+
+    // Function to calculate end time
+    function calculateEndTime() {
+        const startTime = startTimeInput.value;
+        const duration = parseInt(durationSelect.value);
+
+        if (startTime && duration) {
+            // Parse start time
+            const [hours, minutes] = startTime.split(':').map(Number);
+            
+            // Create a date object for calculation
+            const date = new Date();
+            date.setHours(hours, minutes, 0);
+            
+            // Add duration in minutes
+            date.setMinutes(date.getMinutes() + duration);
+            
+            // Format end time
+            const endHours = String(date.getHours()).padStart(2, '0');
+            const endMinutes = String(date.getMinutes()).padStart(2, '0');
+            
+            endTimeInput.value = `${endHours}:${endMinutes}`;
+        }
+    }
+
+    // Event listeners for auto-calculation
+    startTimeInput.addEventListener('change', calculateEndTime);
+    durationSelect.addEventListener('change', calculateEndTime);
+
+    // Save as Draft functionality
+    saveDraftBtn.addEventListener('click', function() {
+        // Add a hidden input to mark this as draft
+        const draftInput = document.createElement('input');
+        draftInput.type = 'hidden';
+        draftInput.name = 'save_as_draft';
+        draftInput.value = 'true';
+        lessonForm.appendChild(draftInput);
+        
+        // Submit the form
+        lessonForm.submit();
+    });
+
+    // Form validation before submit
+    lessonForm.addEventListener('submit', function(e) {
+        const title = document.getElementById('title').value.trim();
+        const subject = document.getElementById('subject').value;
+        const className = document.getElementById('class_name').value;
+        const date = document.getElementById('date').value;
+        const duration = document.getElementById('duration').value;
+        const startTime = document.getElementById('start_time').value;
+
+        if (!title || !subject || !className || !date || !duration || !startTime) {
+            e.preventDefault();
+            alert('Please fill in all required fields marked with *');
+            return false;
+        }
+        if (valid) {
+        // Show notification
+        showSuccessNotification('Lesson created successfully!');
+        
+        // Submit form (after a brief delay to show notification)
+        setTimeout(() => {
+            this.submit();
+        }, 500);
+        } else {
+            showErrorNotification('Please fill all required fields');
+        }
+
+
+        // Check if date is not in the past
+        const selectedDate = new Date(date);
+        const todayDate = new Date();
+        todayDate.setHours(0, 0, 0, 0);
+
+        if (selectedDate < todayDate) {
+            e.preventDefault();
+            alert('Please select a date that is today or in the future');
+            return false;
+        }
+    });
+
+    // Real-time character count for description (optional enhancement)
+    const descriptionTextarea = document.getElementById('description');
+    descriptionTextarea.addEventListener('input', function() {
+        const charCount = this.value.length;
+        if (charCount > 500) {
+            this.value = this.value.substring(0, 500);
+        }
+    });
+});
+</script>
+{% endblock %}

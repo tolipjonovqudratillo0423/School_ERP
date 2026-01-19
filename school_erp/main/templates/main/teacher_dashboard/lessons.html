@@ -26,12 +26,15 @@
             <option>All Time</option>
         </select>
     </div>
-    <button class="flex items-center px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-medium text-sm">
+    <a href="{% url 'create_lesson' %}">
+        <button class="flex items-center px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-medium text-sm">
         <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
         </svg>
         Create Lesson
     </button>
+    </a>
+    
 </div>
 
 <!-- Stats Overview -->
@@ -170,7 +173,11 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
                         </svg>
                         <p class="text-slate-500 text-sm">No lessons found</p>
-                        <button class="inline-block mt-3 text-sm font-medium text-blue-600 hover:text-blue-700">Create your first lesson</button>
+                        <a href="{% url 'create_lesson' %}">
+                            <button  class="inline-block mt-3 text-sm font-medium text-blue-600 hover:text-blue-700">Create your first lesson</button>
+                        </a>
+
+
                     </td>
                 </tr>
                 {% endfor %}

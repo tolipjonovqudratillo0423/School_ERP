@@ -16,7 +16,7 @@ def Register(request):
             user.save()
             
             login(request,user)
-            return redirect('home')
+            return redirect('/')
         else:
             return render(request,'accounts/register.html',context={'form':rg_form})
 

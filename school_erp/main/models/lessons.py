@@ -1,7 +1,7 @@
 from django.db import models
 from .user import User,Teacher,Student
 from django.utils import timezone
-
+from datetime import timedelta
 
 class AttendanceChoices(models.TextChoices):
     PRESENT = 'present', 'Present'
@@ -33,6 +33,17 @@ class Subject(models.Model):
     def __str__(self):
         return self.name
 
+class Classes(models.Model):
+    name = models.CharField(max_length=100)
+    language = models.CharField(max_length=100,
+                                choices=LangChoice,
+                                default=LangChoice.UZBEK)
+    
+    def __str__(self):
+        return self.name
+
+    
+
 class Lesson(models.Model):
     
     subject = models.ForeignKey(Subject,on_delete=models.CASCADE,
@@ -41,8 +52,13 @@ class Lesson(models.Model):
     teacher = models.ForeignKey(Teacher,on_delete=models.CASCADE,
                                 related_name='lessons')
     
-    time = models.DateTimeField()
-    class_name = models.CharField(max_length=100)
+    title = models.CharField(max_length=100)
+    description = models.TextField()
+    date = models.DateField(null=True,blank=True)
+    start_time = models.TimeField()
+    end_time = models.TimeField()
+    duration = models.DurationField(default=timedelta(minutes = 45))
+    class_name = models.ForeignKey(Classes,on_delete=models.CASCADE,related_name='lessons')
 
 
     def __str__(self):
@@ -59,6 +75,7 @@ class Grade(models.Model):
                                 related_name='grades')
     
     time = models.DateTimeField(auto_now_add=True)
+    
     edited = models.DateTimeField(auto_now=True)
 
 
